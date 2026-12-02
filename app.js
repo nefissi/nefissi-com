@@ -27,7 +27,7 @@ const PROFILE_CONFIG = {
 const I18N = {
   fr: {
     skipLink: "Aller directement au contenu",
-    tabs: { all: "Profil 360°", devops: "Cloud & DevOps", devsecops: "DevSecOps", scrum: "Scrum Master / Lead" },
+    tabs: { all: "Profil 360°", devsecops: "DevSecOps / DevOps", python: "Dev Python", data: "Data Engineer", scrum: "Scrum Master", lead: "Lead Dev" },
     printBtn: "Exporter vue PDF",
     contactCta: "Me contacter",
     staticPdfBtn: "Dossier PDF complet",
@@ -68,7 +68,7 @@ const I18N = {
   },
   en: {
     skipLink: "Skip to main content",
-    tabs: { all: "360° Profile", devops: "Cloud & DevOps", devsecops: "DevSecOps", scrum: "Scrum Master / Lead" },
+    tabs: { all: "360° Profile", devsecops: "DevSecOps / DevOps", python: "Python Dev", data: "Data Engineer", scrum: "Scrum Master", lead: "Lead Dev" },
     printBtn: "Export PDF View",
     contactCta: "Get in touch",
     staticPdfBtn: "Full PDF Dossier",
@@ -113,6 +113,8 @@ const PERSONAS = {
   all: {
     priorityDomains: ["aws", "iac", "secops", "agile", "python", "cicd"],
     fr: {
+      pdf: "Dossier_Competences_NEFISSI.pdf",
+      pdfLabel: "Dossier PDF complet",
       badge: "Vue hybride 360° · Ingénieur Dev Python, DevSecOps & Scrum Master",
       role: "Ingénieur Dev Python, DevSecOps, Cloud AWS/Azure & Scrum Master SAFe",
       summary:
@@ -125,6 +127,8 @@ const PERSONAS = {
       ]
     },
     en: {
+      pdf: "Dossier_Competences_NEFISSI.pdf",
+      pdfLabel: "Full PDF Dossier",
       badge: "360° Hybrid View · Dev Python, DevSecOps & Scrum Master",
       role: "Dev Python Engineer, DevSecOps, AWS/Azure Cloud & SAFe Scrum Master",
       summary:
@@ -137,84 +141,158 @@ const PERSONAS = {
       ]
     }
   },
-  devops: {
-    priorityDomains: ["aws", "iac", "cicd", "python", "prod", "quality"],
+  devsecops: {
+    priorityDomains: ["secops", "aws", "iac", "cicd", "python", "prod"],
     fr: {
-      badge: "Profil ciblé · Cloud Architect, IaC & Plateforme DevOps",
-      role: "Ingénieur Dev Cloud AWS & DevOps — Terraform, CloudFormation & CI/CD",
+      pdf: "CV_NEFISSI_DevOps_FR.pdf",
+      pdfLabel: "CV DevSecOps / DevOps (PDF)",
+      badge: "Profil ciblé · Ingénieur DevSecOps / DevOps & Automatisation Cloud",
+      role: "Ingénieur DevSecOps — Python & Automatisation Cloud AWS / Azure",
       summary:
-        "Spécialiste de la construction de fondations Cloud multi-comptes et multi-régions (Landing Zone AWS, Account Vending Machine, Service Catalog) et de l'automatisation des chaînes de déploiement (GitHub Actions, GitLab CI, CircleCI, Terraform Enterprise, Python serverless).",
+        "Conception et déploiement à grande échelle de politiques de sécurité et de fondations Cloud multi-comptes (plus de 1 000 comptes AWS et souscriptions Azure, Landing Zone, Service Catalog). Automatisation IaC (Terraform, CloudFormation), pipelines CI/CD (GitHub Actions, GitLab CI, migration Jenkins) et contrôles de conformité (AWS Config, Airflow, Grafana).",
       kpis: [
-        { value: "Multi-Cloud", label: "AWS & Azure", sub: "Landing Zone, Lambda, EC2, Step Functions" },
-        { value: "IaC Expert", label: "Terraform & CloudFormation", sub: "Terraform Enterprise, AVM, Service Catalog" },
-        { value: "CI/CD", label: "GitHub Actions & GitLab", sub: "Migration Jenkins, Docker, SonarQube" },
-        { value: "Certifié 2026", label: "GitLab CI/CD & AI DevOps", sub: "Accréditations officielles 2026" }
+        { value: "+1 000", label: "Comptes AWS & Azure", sub: "Politiques de sécurité & conformité groupe" },
+        { value: "IaC Expert", label: "Terraform & CloudFormation", sub: "Landing Zone, Terraform Enterprise, Service Catalog" },
+        { value: "CI/CD", label: "GitHub Actions & GitLab CI", sub: "Migration Jenkins, Airflow, Grafana, CloudWatch" },
+        { value: "Certifié 2026", label: "GitLab Security & CI/CD", sub: "Accréditations officielles GitLab & AI DevOps" }
       ]
     },
     en: {
-      badge: "Targeted Profile · Cloud Architect, IaC & DevOps Platform",
-      role: "AWS Cloud & DevOps Engineer — Terraform, CloudFormation & CI/CD",
+      pdf: "CV_NEFISSI_DevOps_EN.pdf",
+      pdfLabel: "DevSecOps / DevOps Resume (PDF)",
+      badge: "Targeted Profile · DevSecOps / DevOps & Cloud Automation Engineer",
+      role: "DevSecOps Engineer — Python & AWS / Azure Cloud Automation",
       summary:
-        "Specialist in multi-account, multi-region Cloud foundations (AWS Landing Zone, Account Vending Machine, Service Catalog) and automated CI/CD delivery pipelines (GitHub Actions, GitLab CI, CircleCI, Terraform Enterprise, serverless Python).",
+        "Large-scale design and rollout of Cloud security policies and multi-account foundations (1,000+ AWS accounts and Azure subscriptions, Landing Zone, Service Catalog). Infrastructure as Code (Terraform, CloudFormation), CI/CD pipelines (GitHub Actions, GitLab CI, Jenkins migration), and automated compliance controls (AWS Config, Airflow, Grafana).",
       kpis: [
-        { value: "Multi-Cloud", label: "AWS & Azure", sub: "Landing Zone, Lambda, EC2, Step Functions" },
-        { value: "IaC Expert", label: "Terraform & CloudFormation", sub: "Terraform Enterprise, AVM, Service Catalog" },
-        { value: "CI/CD", label: "GitHub Actions & GitLab", sub: "Jenkins migration, Docker, SonarQube" },
-        { value: "2026 Certified", label: "GitLab CI/CD & AI DevOps", sub: "Official 2026 accreditations" }
+        { value: "1,000+", label: "AWS & Azure Accounts", sub: "Enterprise security policies & compliance" },
+        { value: "IaC Expert", label: "Terraform & CloudFormation", sub: "Landing Zone, Terraform Enterprise, Service Catalog" },
+        { value: "CI/CD", label: "GitHub Actions & GitLab CI", sub: "Jenkins migration, Airflow, Grafana, CloudWatch" },
+        { value: "2026 Certified", label: "GitLab Security & CI/CD", sub: "Official GitLab & AI DevOps credentials" }
       ]
     }
   },
-  devsecops: {
-    priorityDomains: ["secops", "aws", "iac", "cicd", "quality", "python"],
+  python: {
+    priorityDomains: ["python", "quality", "aws", "cicd", "sql", "etl"],
     fr: {
-      badge: "Profil ciblé · Ingénieur DevSecOps & Conformité Cloud",
-      role: "Ingénieur DevSecOps — Gouvernance & Sécurité Multi-Cloud AWS / Azure",
+      pdf: "CV_NEFISSI_Dev_Python_FR.pdf",
+      pdfLabel: "CV Dev Python (PDF)",
+      badge: "Profil ciblé · Ingénieur Développement Python Senior",
+      role: "Ingénieur Développement Python — Backend, API REST & Serverless AWS",
       summary:
-        "Conception et déploiement à grande échelle de catalogues de règles de détection et de remédiation sécurité sur plus de 1 000 comptes AWS et souscriptions Azure. Automatisation des contrôles de conformité (AWS Config, Airflow, Grafana) et intégration de la sécurité dans les pipelines CI/CD.",
+        "Ingénieur Logiciel Python Senior développant des solutions backend, API REST, architectures serverless AWS et traitements Data pour de grands comptes (banque, assurance, télécoms). Centré sur la conception, le refactoring, le MCO et la qualité logicielle (SOLID, PEP 8, Pytest, SonarQube, revues de code, CI/CD).",
       kpis: [
-        { value: "+1 000", label: "Comptes AWS & Azure", sub: "Déploiement de politiques de sécurité groupe" },
-        { value: "Conformité", label: "AWS Config & Airflow", sub: "Contrôles automatisés & reporting Grafana" },
-        { value: "IAM & API", label: "Rotation & Self-Service", sub: "Automatisation IAM, API Gateway, EventBridge" },
-        { value: "Certifié 2026", label: "GitLab Security Associate", sub: "Sécurisation des chaînes CI/CD (sept. 2026)" }
+        { value: "Python 3", label: "Backend & API REST", sub: "Serverless AWS Lambda, Pandas, PostgreSQL" },
+        { value: "30 → 80 %", label: "Couverture Pytest", sub: "Qualité logicielle, SonarQube & refactoring" },
+        { value: "Serverless", label: "AWS Lambda & Step Functions", sub: "API Gateway, EventBridge, S3, Terraform" },
+        { value: "CI/CD & MCO", label: "GitHub Actions & GitLab CI", sub: "Docker, CircleCI, logging structuré & production" }
       ]
     },
     en: {
-      badge: "Targeted Profile · DevSecOps & Cloud Compliance Engineer",
-      role: "DevSecOps Engineer — Multi-Cloud Governance & Security (AWS / Azure)",
+      pdf: "CV_NEFISSI_Dev_Python_EN.pdf",
+      pdfLabel: "Python Dev Resume (PDF)",
+      badge: "Targeted Profile · Senior Python Software Engineer",
+      role: "Python Software Engineer — Backend, REST APIs & AWS Serverless",
       summary:
-        "Design and large-scale rollout of security detection and policy enforcement catalogs across 1,000+ AWS accounts and Azure subscriptions. Automated compliance checks (AWS Config, Airflow, Grafana) and security-hardened CI/CD pipelines.",
+        "Senior Python Software Engineer developing backend solutions, REST APIs, AWS serverless architectures, and Data Engineering pipelines for enterprise clients in banking, insurance, and telecoms. Focused on clean design, refactoring, operational maintenance, and software quality (SOLID, PEP 8, Pytest, SonarQube, code reviews, CI/CD).",
       kpis: [
-        { value: "1,000+", label: "AWS & Azure Accounts", sub: "Enterprise security policy rollout" },
-        { value: "Compliance", label: "AWS Config & Airflow", sub: "Automated checks & Grafana dashboards" },
-        { value: "IAM & API", label: "Credential Rotation", sub: "IAM automation, API Gateway, EventBridge" },
-        { value: "2026 Certified", label: "GitLab Security Associate", sub: "CI/CD pipeline security (Sept. 2026)" }
+        { value: "Python 3", label: "Backend & REST APIs", sub: "AWS Lambda serverless, Pandas, PostgreSQL" },
+        { value: "30 → 80%", label: "Pytest Code Coverage", sub: "Software quality, SonarQube & refactoring" },
+        { value: "Serverless", label: "AWS Lambda & Step Functions", sub: "API Gateway, EventBridge, S3, Terraform" },
+        { value: "CI/CD & Ops", label: "GitHub Actions & GitLab CI", sub: "Docker, CircleCI, structured logging & production" }
+      ]
+    }
+  },
+  data: {
+    priorityDomains: ["etl", "sql", "python", "aws", "quality", "cicd"],
+    fr: {
+      pdf: "CV_NEFISSI_Data_Engineer_FR.pdf",
+      pdfLabel: "CV Data Engineer (PDF)",
+      badge: "Profil ciblé · Data Engineer Python, SQL & Cloud",
+      role: "Data Engineer — Pipelines ETL, SQL & Automatisation Cloud AWS / GCP",
+      summary:
+        "Ingénieur spécialisé en développement Python, intégration de données, traitements SQL et automatisation Cloud en production (Bouygues Telecom, Veolia, BNP Paribas, Société Générale, AXA). Maîtrise du cycle de vie complet des flux : chaînes ETL, qualité et fiabilisation des données, BigQuery, Oracle PL/SQL, PostgreSQL, Airflow et serverless AWS.",
+      kpis: [
+        { value: "ETL & Data", label: "Python, Pandas & Airflow", sub: "Collecte, transformation, validation & qualité" },
+        { value: "SQL Expert", label: "PostgreSQL, Oracle & BigQuery", sub: "PL/SQL, optimisation de requêtes & gros volumes" },
+        { value: "Cloud Data", label: "AWS S3, Lambda & GCP", sub: "Alimentation Datalake, API REST & serverless" },
+        { value: "30 → 80 %", label: "Fiabilisation ETL", sub: "Tests Pytest, SonarQube & reprise sur erreur" }
+      ]
+    },
+    en: {
+      pdf: "CV_NEFISSI_Data_Engineer_EN.pdf",
+      pdfLabel: "Data Engineer Resume (PDF)",
+      badge: "Targeted Profile · Python, SQL & Cloud Data Engineer",
+      role: "Data Engineer — ETL Pipelines, SQL & AWS / GCP Cloud Automation",
+      summary:
+        "Software engineer experienced in Python development, data integration, SQL-based data processing, and production Cloud automation (Bouygues Telecom, Veolia, BNP Paribas, Société Générale, AXA). Covers the full data pipeline lifecycle: ETL workflows, data quality and reliability, BigQuery, Oracle PL/SQL, PostgreSQL, Airflow, and AWS serverless.",
+      kpis: [
+        { value: "ETL & Data", label: "Python, Pandas & Airflow", sub: "Ingestion, transformation, validation & quality" },
+        { value: "SQL Expert", label: "PostgreSQL, Oracle & BigQuery", sub: "PL/SQL, query tuning & high-volume processing" },
+        { value: "Cloud Data", label: "AWS S3, Lambda & GCP", sub: "Datalake ingestion, REST APIs & serverless" },
+        { value: "30 → 80%", label: "ETL Reliability", sub: "Pytest testing, SonarQube & error recovery" }
       ]
     }
   },
   scrum: {
     priorityDomains: ["agile", "secops", "aws", "prod", "design", "python"],
     fr: {
-      badge: "Profil ciblé · Scrum Master SAFe & Tech Lead",
-      role: "Scrum Master Certifié (PSM I / PSPO I) & Tech Lead Technique",
+      pdf: "CV_NEFISSI_Scrum_Master_FR.pdf",
+      pdfLabel: "CV Scrum Master (PDF)",
+      badge: "Profil ciblé · Scrum Master SAFe & Ingénieur DevSecOps",
+      role: "Scrum Master Certifié (PSM I / PSPO I) & Ingénieur DevSecOps",
       summary:
-        "Animation d'équipes Agiles distribuées (France–Inde, 5 à 14 personnes) dans un cadre SAFe. Double posture technique et méthodologique permettant de lever les blocages d'architecture, co-construire la roadmap produit et sécuriser les engagements de PI Planning.",
+        "Ingénieur associant l'accompagnement Scrum d'équipes techniques à une pratique concrète du développement, du Cloud et de la production. Scrum Master sur deux missions chez Société Générale (dont une équipe France–Inde de 14 personnes) et appui Scrum Master chez AXA : visibilité des priorités, répartition de la capacité, dépendances SAFe et PI Planning.",
       kpis: [
-        { value: "14 pers.", label: "Coordination France – Inde", sub: "8 ingénieurs France + 6 développeurs Inde" },
-        { value: "7 pers.", label: "Tech Lead Bouygues Telecom", sub: "Pilotage technique complet sur plus de 5 ans" },
-        { value: "SAFe / Scrum", label: "PI Planning & ART Sync", sub: "Animation rituels, roadmap & transfert de savoir" },
-        { value: "PSM I & PSPO I", label: "Certifié Scrum.org 2026", sub: "Double certification Scrum Master & Product Owner" }
+        { value: "14 pers.", label: "Équipe France – Inde", sub: "8 en France + 6 en Inde, contexte 100 % anglais" },
+        { value: "SAFe / Scrum", label: "PI Planning & ART Sync", sub: "Dépendances inter-équipes, backlog & capacité" },
+        { value: "PSM I & PSPO I", label: "Certifié Scrum.org 2026", sub: "Double certification Scrum Master & Product Owner" },
+        { value: "50 / 50", label: "Posture Agile & Technique", sub: "Facilitation, ateliers, passations & DevSecOps" }
       ]
     },
     en: {
-      badge: "Targeted Profile · SAFe Scrum Master & Technical Lead",
-      role: "Certified Scrum Master (PSM I / PSPO I) & Technical Lead",
+      pdf: "CV_NEFISSI_Scrum_Master_EN.pdf",
+      pdfLabel: "Scrum Master Resume (PDF)",
+      badge: "Targeted Profile · SAFe Scrum Master & DevSecOps Engineer",
+      role: "Certified Scrum Master (PSM I / PSPO I) & DevSecOps Engineer",
       summary:
-        "Facilitating distributed Agile teams (France–India, 5 to 14 members) within a SAFe framework. Dual engineering and Agile leadership posture to remove architectural impediments, co-build product roadmaps, and secure PI Planning commitments.",
+        "Software Engineer combining Scrum coaching for technical teams with hands-on software development, Cloud infrastructure, and production operations. Scrum Master on two assignments at Société Générale (including a 14-person France–India team) and Scrum Master backup at AXA: priority visibility, capacity allocation, SAFe dependencies, and PI Planning.",
       kpis: [
-        { value: "14 ppl", label: "France – India Delivery", sub: "8 engineers in France + 6 developers in India" },
-        { value: "7 ppl", label: "Bouygues Telecom Tech Lead", sub: "End-to-end technical leadership over 5+ years" },
-        { value: "SAFe / Scrum", label: "PI Planning & ART Sync", sub: "Ceremonies, roadmap & knowledge transfer" },
-        { value: "PSM I & PSPO I", label: "Scrum.org Certified 2026", sub: "Dual Scrum Master & Product Owner credentials" }
+        { value: "14 ppl", label: "France – India Team", sub: "8 in France + 6 in India, English-speaking context" },
+        { value: "SAFe / Scrum", label: "PI Planning & ART Sync", sub: "Cross-team dependencies, backlog & capacity" },
+        { value: "PSM I & PSPO I", label: "Scrum.org Certified 2026", sub: "Dual Scrum Master & Product Owner credentials" },
+        { value: "50 / 50", label: "Agile & Technical Posture", sub: "Facilitation, workshops, handovers & DevSecOps" }
+      ]
+    }
+  },
+  lead: {
+    priorityDomains: ["design", "python", "quality", "aws", "cicd", "agile"],
+    fr: {
+      pdf: "CV_NEFISSI_Lead_Dev_FR.pdf",
+      pdfLabel: "CV Lead Dev (PDF)",
+      badge: "Profil ciblé · Tech Lead Python / Cloud",
+      role: "Tech Lead Python / Cloud — Conception, Qualité Logicielle & Coordination",
+      summary:
+        "Ingénieur spécialisé en développement Python, intégration de données et automatisation Cloud. Tech Lead chez Bouygues Telecom (coordination technique de 7 personnes) et Lead contributeur à la roadmap chez Société Générale : conception technique, revues de code, qualité logicielle, industrialisation CI/CD, formation et transfert de compétences.",
+      kpis: [
+        { value: "7 pers.", label: "Tech Lead Bouygues Telecom", sub: "Coordination technique complète pendant 5+ ans" },
+        { value: "Code Review", label: "Conception & Qualité", sub: "Revues de code, Pytest, SonarQube, tests E2E" },
+        { value: "Python / Cloud", label: "API, ETL & Serverless", sub: "AWS Lambda, Terraform, CloudFormation, CI/CD" },
+        { value: "Transmission", label: "Coaching & Passations", sub: "Ateliers techniques, formation & transfert Inde" }
+      ]
+    },
+    en: {
+      pdf: "CV_NEFISSI_Lead_Dev_EN.pdf",
+      pdfLabel: "Lead Dev Resume (PDF)",
+      badge: "Targeted Profile · Python / Cloud Tech Lead",
+      role: "Python / Cloud Tech Lead — Architecture, Code Quality & Coordination",
+      summary:
+        "Software engineer specialized in Python development, data integration, and Cloud automation. Tech Lead at Bouygues Telecom (technical coordination of 7 people) and Lead roadmap contributor at Société Générale: technical design, code reviews, software quality, CI/CD industrialization, user training, and knowledge transfer.",
+      kpis: [
+        { value: "7 ppl", label: "Bouygues Telecom Tech Lead", sub: "End-to-end technical coordination over 5+ years" },
+        { value: "Code Review", label: "Design & Quality", sub: "Code reviews, Pytest, SonarQube, E2E testing" },
+        { value: "Python / Cloud", label: "APIs, ETL & Serverless", sub: "AWS Lambda, Terraform, CloudFormation, CI/CD" },
+        { value: "Enablement", label: "Coaching & Handovers", sub: "Technical workshops, training & India transfer" }
       ]
     }
   }
@@ -471,7 +549,7 @@ const EXPERIENCES = [
     periodFr: "Juil. 2024 – Août 2026",
     periodEn: "July 2024 – Aug 2026",
     featured: true,
-    tags: ["devsecops", "devops", "scrum"],
+    tags: ["devsecops", "python", "scrum", "lead"],
     contextFr:
       "Sécurité des environnements Cloud AWS et Azure sur plus de 1 000 comptes et souscriptions. Mission répartie à 50 % DevSecOps et 50 % Scrum Master SAFe au sein d'une équipe internationale de 14 personnes (8 en France, 6 en Inde), travail en anglais.",
     contextEn:
@@ -499,7 +577,7 @@ const EXPERIENCES = [
     periodFr: "Avr. 2022 – Juin 2024",
     periodEn: "Apr 2022 – June 2024",
     featured: true,
-    tags: ["devops", "devsecops", "scrum"],
+    tags: ["devsecops", "python", "scrum", "lead"],
     contextFr:
       "Construction et évolution des fondations Cloud multi-comptes et multi-régions sur la plateforme IaaS MPI pour accompagner la migration Cloud des filiales du groupe AXA.",
     contextEn:
@@ -527,7 +605,7 @@ const EXPERIENCES = [
     periodFr: "Janv. 2021 – Avr. 2022",
     periodEn: "Jan 2021 – Apr 2022",
     featured: true,
-    tags: ["scrum", "devops"],
+    tags: ["scrum", "python", "data", "lead"],
     contextFr:
       "Évolution de FACPRO, application critique de collecte des données d'infrastructure et de facturation interne des actifs IT, au sein d'une équipe Scrum de 5 personnes.",
     contextEn:
@@ -555,7 +633,7 @@ const EXPERIENCES = [
     periodFr: "Avr. – Nov. 2020",
     periodEn: "Apr – Nov 2020",
     featured: true,
-    tags: ["devops", "devsecops"],
+    tags: ["python", "data", "devsecops", "lead"],
     contextFr:
       "Développement de la plateforme Manaos au sein d'une équipe Agile de 7 personnes : refonte ETL, modules serverless et renforcement majeur de la qualité logicielle.",
     contextEn:
@@ -583,7 +661,7 @@ const EXPERIENCES = [
     periodFr: "Juil. 2019 – Mars 2020",
     periodEn: "July 2019 – Mar 2020",
     featured: true,
-    tags: ["devops"],
+    tags: ["python", "data", "devsecops"],
     contextFr:
       "Alimentation et exploitation du Datalake pour le calcul d'indicateurs KPI en environnement multi-cloud GCP et AWS.",
     contextEn:
@@ -609,7 +687,7 @@ const EXPERIENCES = [
     periodFr: "Fév. 2014 – Mai 2019",
     periodEn: "Feb 2014 – May 2019",
     featured: true,
-    tags: ["scrum", "devops"],
+    tags: ["scrum", "python", "data", "lead"],
     contextFr:
       "Pilotage technique d'une équipe de 7 personnes sur un ETL interne collectant chaque nuit les configurations des équipements réseau (Ericsson MINI-LINK) pour détecter les écarts avec les référentiels.",
     contextEn:
@@ -635,7 +713,7 @@ const EXPERIENCES = [
     periodFr: "Oct. 2013 – Janv. 2014",
     periodEn: "Oct 2013 – Jan 2014",
     featured: false,
-    tags: ["devops"],
+    tags: ["python", "data", "devsecops"],
     contextFr: "Contrôle automatique de la structure et de la cohérence des flux multi-sources alimentant un outil de Business Intelligence.",
     contextEn: "Automated schema and consistency validation of multi-source data feeds powering a Business Intelligence platform.",
     bulletsFr: ["Développement de scripts de chargement Python/Django, contrôles de couverture temporelle et interfaces de supervision."],
@@ -785,9 +863,12 @@ const state = {
 
 const ROUTE_TO_PERSONA = {
   "/": "all",
-  "/devops": "devops",
+  "/devops": "devsecops",
   "/devsecops": "devsecops",
-  "/scrum-master": "scrum"
+  "/python": "python",
+  "/data-engineer": "data",
+  "/scrum-master": "scrum",
+  "/lead-dev": "lead"
 };
 
 function resolveInitialPersona() {
@@ -814,9 +895,11 @@ function applyStaticLabels() {
 
   document.getElementById("skipLink").textContent = t.skipLink;
   document.getElementById("tabAll").textContent = t.tabs.all;
-  document.getElementById("tabDevops").textContent = t.tabs.devops;
   document.getElementById("tabDevsecops").textContent = t.tabs.devsecops;
+  document.getElementById("tabPython").textContent = t.tabs.python;
+  document.getElementById("tabData").textContent = t.tabs.data;
   document.getElementById("tabScrum").textContent = t.tabs.scrum;
+  document.getElementById("tabLead").textContent = t.tabs.lead;
   document.getElementById("printBtnLabel").textContent = t.printBtn;
   document.getElementById("availabilityText").textContent = PROFILE_CONFIG.availability[state.lang];
   document.getElementById("clientsLabel").textContent = t.clientsLabel;
@@ -892,8 +975,19 @@ function renderPersona(personaKey, updateHistory = true) {
     )
     .join("");
 
-  if (personaKey === "devops") renderArch("landing");
-  else if (personaKey === "devsecops") renderArch("devsecops");
+  const pdfBtn = document.getElementById("staticPdfBtn");
+  const pdfLabel = document.getElementById("staticPdfLabel");
+  if (pdfBtn && content.pdf) {
+    pdfBtn.setAttribute("href", "/" + content.pdf);
+    pdfBtn.setAttribute("download", content.pdf);
+  }
+  if (pdfLabel && content.pdfLabel) {
+    pdfLabel.textContent = content.pdfLabel;
+  }
+
+  if (personaKey === "devsecops") renderArch("devsecops");
+  else if (personaKey === "data") renderArch("etl");
+  else if (personaKey === "python" || personaKey === "lead") renderArch("landing");
 
   renderSkills();
   renderExperiences();

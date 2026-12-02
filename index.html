@@ -59,14 +59,20 @@
           <button type="button" class="persona-btn active" role="tab" aria-selected="true" data-persona="all" data-path="/" id="tabAll">
             Profil 360°
           </button>
-          <button type="button" class="persona-btn" role="tab" aria-selected="false" data-persona="devops" data-path="/devops" id="tabDevops">
-            Cloud &amp; DevOps
-          </button>
           <button type="button" class="persona-btn" role="tab" aria-selected="false" data-persona="devsecops" data-path="/devsecops" id="tabDevsecops">
-            DevSecOps
+            DevSecOps / DevOps
+          </button>
+          <button type="button" class="persona-btn" role="tab" aria-selected="false" data-persona="python" data-path="/python" id="tabPython">
+            Dev Python
+          </button>
+          <button type="button" class="persona-btn" role="tab" aria-selected="false" data-persona="data" data-path="/data-engineer" id="tabData">
+            Data Engineer
           </button>
           <button type="button" class="persona-btn" role="tab" aria-selected="false" data-persona="scrum" data-path="/scrum-master" id="tabScrum">
-            Scrum Master / Lead
+            Scrum Master
+          </button>
+          <button type="button" class="persona-btn" role="tab" aria-selected="false" data-persona="lead" data-path="/lead-dev" id="tabLead">
+            Lead Dev
           </button>
         </div>
       </nav>
@@ -260,9 +266,11 @@
       </div>
       <div class="footer-links">
         <a href="/" data-route="/" id="footAll">Vue 360°</a>
-        <a href="/devops" data-route="/devops">DevOps</a>
-        <a href="/devsecops" data-route="/devsecops">DevSecOps</a>
+        <a href="/devsecops" data-route="/devsecops">DevSecOps / DevOps</a>
+        <a href="/python" data-route="/python">Dev Python</a>
+        <a href="/data-engineer" data-route="/data-engineer">Data Engineer</a>
         <a href="/scrum-master" data-route="/scrum-master">Scrum Master</a>
+        <a href="/lead-dev" data-route="/lead-dev">Lead Dev</a>
       </div>
     </div>
   </footer>
@@ -300,9 +308,11 @@
         <div class="form-row">
           <label for="senderSubject" id="lblSubject">Profil ciblé</label>
           <select id="senderSubject" name="subject">
-            <option value="DevSecOps & Cloud">Ingénieur DevSecOps &amp; Sécurité Cloud</option>
-            <option value="Cloud & DevOps">Ingénieur Cloud AWS / DevOps / IaC</option>
-            <option value="Scrum Master / Tech Lead">Scrum Master SAFe / Tech Lead</option>
+            <option value="DevSecOps / DevOps">Ingénieur DevSecOps / DevOps &amp; Cloud</option>
+            <option value="Dev Python">Ingénieur Développement Python</option>
+            <option value="Data Engineer">Data Engineer (Python / SQL / Cloud)</option>
+            <option value="Scrum Master">Scrum Master SAFe</option>
+            <option value="Lead Dev">Tech Lead Python / Cloud</option>
             <option value="Autre opportunité">Autre opportunité / Prise de contact</option>
           </select>
         </div>
