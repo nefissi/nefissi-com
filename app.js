@@ -345,11 +345,11 @@ const ARCHITECTURES = {
 
 /* Remplace les URLs Credly / Scrum.org par tes liens directs de badges si souhaité */
 const CERTIFICATIONS = [
-  { name: "GitLab Certified Security Associate", dateFr: "14 sept. 2026", dateEn: "Sept 14, 2026", url: "https://www.credly.com" },
-  { name: "GitLab Certified Fundamentals Associate", dateFr: "30 juil. 2026", dateEn: "July 30, 2026", url: "https://www.credly.com" },
-  { name: "GitLab Certified CI/CD Associate", dateFr: "1er juil. 2026", dateEn: "July 1, 2026", url: "https://www.credly.com" },
-  { name: "Scrum.org Professional Scrum Product Owner I (PSPO I)", dateFr: "10 mai 2026", dateEn: "May 10, 2026", url: "https://www.scrum.org/certificates" },
-  { name: "Scrum.org Professional Scrum Master I (PSM I)", dateFr: "29 avr. 2026", dateEn: "April 29, 2026", url: "https://www.scrum.org/certificates" },
+  { name: "GitLab Certified Security Associate", dateFr: "14 sept. 2026", dateEn: "Sept 14, 2026", url: "https://www.credly.com/badges/c92d9202-61a8-415f-91fc-c3f2ce9a1a20/public_url" },
+  { name: "GitLab Certified Fundamentals Associate", dateFr: "30 juil. 2026", dateEn: "July 30, 2026", url: "https://www.credly.com/badges/27c2150a-b19d-4685-84fc-ae0624d705a5/public_url" },
+  { name: "GitLab Certified CI/CD Associate", dateFr: "1er juil. 2026", dateEn: "July 1, 2026", url: "https://www.credly.com/badges/b1529ecf-ec7a-4f56-9b0f-7754b1c83c02/public_url" },
+  { name: "Scrum.org Professional Scrum Product Owner I (PSPO I)", dateFr: "10 mai 2026", dateEn: "May 10, 2026", url: "https://www.credly.com/badges/00aeab7d-7b46-464f-9ae2-bfa1aacd26ac/public_url" },
+  { name: "Scrum.org Professional Scrum Master I (PSM I)", dateFr: "29 avr. 2026", dateEn: "April 29, 2026", url: "https://www.credly.com/badges/5dbc5d2d-b1bd-488d-b917-b8ba3ba6cba5/public_url" },
   { name: "AI Level 2 : DevOps & Cloud Engineer", dateFr: "Fév. 2026", dateEn: "Feb 2026", url: "https://www.credly.com" },
   { name: "GenAI Level 1", dateFr: "Fév. 2025", dateEn: "Feb 2025", url: "https://www.credly.com" }
 ];
