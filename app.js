@@ -62,6 +62,8 @@ const I18N = {
     copyEmailBtn: "Copier contact@nefissi.com",
     toastVcard: "Fiche contact Mohamed_Ali_NEFISSI.vcf téléchargée.",
     toastCopied: "Adresse copiée : contact@nefissi.com",
+    shareBtnTitle: "Copier le lien de ce profil",
+    toastLinkCopied: "Lien du profil copié : ",
     toastSent: "Message envoyé avec succès. Merci !",
     toastFallback: "Ouverture de votre messagerie vers contact@nefissi.com...",
     toastValidation: "Veuillez renseigner votre nom, un e-mail valide et votre message."
@@ -103,6 +105,8 @@ const I18N = {
     copyEmailBtn: "Copy contact@nefissi.com",
     toastVcard: "Contact card Mohamed_Ali_NEFISSI.vcf downloaded.",
     toastCopied: "Email copied: contact@nefissi.com",
+    shareBtnTitle: "Copy link to this profile",
+    toastLinkCopied: "Profile link copied: ",
     toastSent: "Message sent successfully. Thank you!",
     toastFallback: "Opening your email client to contact@nefissi.com...",
     toastValidation: "Please fill in your name, a valid email address, and your message."
@@ -901,6 +905,8 @@ function applyStaticLabels() {
   document.getElementById("tabScrum").textContent = t.tabs.scrum;
   document.getElementById("tabLead").textContent = t.tabs.lead;
   document.getElementById("printBtnLabel").textContent = t.printBtn;
+  const shareBtn = document.getElementById("shareProfileBtn");
+  if (shareBtn) { shareBtn.title = t.shareBtnTitle; shareBtn.setAttribute("aria-label", t.shareBtnTitle); }
   document.getElementById("availabilityText").textContent = PROFILE_CONFIG.availability[state.lang];
   document.getElementById("clientsLabel").textContent = t.clientsLabel;
   document.getElementById("contactCtaLabel").textContent = t.contactCta;
@@ -961,6 +967,19 @@ function renderPersona(personaKey, updateHistory = true) {
   document.getElementById("personaBadge").textContent = content.badge;
   document.getElementById("heroRole").textContent = content.role;
   document.getElementById("heroSummary").textContent = content.summary;
+  document.title = `${PROFILE_CONFIG.fullName} — ${content.role}`;
+
+  const subjectSelect = document.getElementById("senderSubject");
+  const personaToSubject = {
+    devsecops: "DevSecOps / DevOps",
+    python: "Dev Python",
+    data: "Data Engineer",
+    scrum: "Scrum Master",
+    lead: "Lead Dev"
+  };
+  if (subjectSelect && personaToSubject[personaKey]) {
+    subjectSelect.value = personaToSubject[personaKey];
+  }
 
   document.getElementById("kpiGrid").innerHTML = content.kpis
     .map(
@@ -1234,6 +1253,21 @@ document.addEventListener("DOMContentLoaded", () => {
 
   document.getElementById("printPdfBtn").addEventListener("click", () => window.print());
   document.getElementById("downloadVcardBtn").addEventListener("click", downloadVCard);
+
+  const shareProfileBtn = document.getElementById("shareProfileBtn");
+  if (shareProfileBtn) {
+    shareProfileBtn.addEventListener("click", async () => {
+      const activeBtn = document.querySelector(".persona-btn.active");
+      const path = activeBtn ? activeBtn.dataset.path : "/";
+      const shareUrl = `${PROFILE_CONFIG.websiteUrl}${path === "/" ? "" : path}`;
+      try {
+        await navigator.clipboard.writeText(shareUrl);
+        showToast(I18N[state.lang].toastLinkCopied + shareUrl);
+      } catch {
+        showToast(shareUrl);
+      }
+    });
+  }
 
   // Modale de contact serverless
   const modal = document.getElementById("contactModal");
